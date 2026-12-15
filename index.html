@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f7f8f2">
+<meta name="description" content="점심 메뉴 고민 끝! 먹고 싶은 메뉴를 추가하고 룰렛을 돌려보세요.">
+<title>오늘 뭐 먹지? | 점심 메뉴 룰렛</title>
+<style>
+*{box-sizing:border-box} :root{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:#222821;background:#f4f6ef;font-synthesis:none;--green:#245d46;--ink:#222821;--muted:#6b766c;--border:#e2e7df} body{margin:0}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,input:focus-visible{outline:3px solid #98bb9e;outline-offset:3px}header{height:76px;background:#fff;border-bottom:1px solid var(--border)}.head{max-width:1150px;margin:auto;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 28px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;letter-spacing:-.065em}.brandmark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--green);color:white}.brandmark svg{width:25px;height:25px}.small{font-size:14px;color:var(--muted)}main{max-width:1150px;margin:auto;padding:42px 28px 50px}.intro{margin-bottom:28px}.intro h1{font-size:clamp(32px,4vw,48px);line-height:1.18;margin:0 0 10px;letter-spacing:-.09em;font-weight:850}.intro p{margin:0;font-size:16px;color:var(--muted);line-height:1.6}.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.85fr);gap:24px;align-items:start}.card{background:#fff;border:1px solid var(--border);border-radius:24px;box-shadow:0 6px 24px #24372209}.wheel-card{padding:23px 28px 26px;text-align:center}.wheel-status{display:flex;align-items:center;justify-content:space-between;text-align:left}.wheel-status h2,.menu-title h2{margin:0;font-size:20px;letter-spacing:-.055em}.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:99px;padding:7px 11px;color:var(--green);background:#eaf2e9;flex-shrink:0}.wheel-wrap{width:min(100%,445px);aspect-ratio:1;position:relative;margin:26px auto 16px;border-radius:50%;background:#f6f8f1;box-shadow:0 9px 27px #26332618;isolation:isolate}.wheel-canvas{width:100%;height:100%;display:block;border-radius:50%}.pointer{width:0;height:0;position:absolute;left:50%;top:-12px;transform:translateX(-50%);border-left:19px solid transparent;border-right:19px solid transparent;border-top:34px solid #233b2e;filter:drop-shadow(0 3px 2px #182c2340);z-index:2}.wheel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:14%;width:14%;background:#fff;border:4px solid #203d30;border-radius:50%;box-shadow:0 2px 6px #203b3540;display:grid;place-items:center;color:var(--green);z-index:1;pointer-events:none}.wheel-center svg{height:50%;width:50%}.result{min-height:75px;display:flex;flex-direction:column;justify-content:center;gap:5px;margin:3px 0 16px}.result-caption{font-size:14px;color:var(--muted);font-weight:600}.result strong{font-size:clamp(23px,3vw,32px);line-height:1.25;letter-spacing:-.07em;overflow-wrap:anywhere}.result.won strong{color:var(--green)}.spin{border:0;border-radius:15px;min-height:60px;width:100%;background:var(--green);color:white;font-size:18px;font-weight:800;display:flex;gap:10px;align-items:center;justify-content:center;box-shadow:0 5px 0 #163e2e;transition:background .15s,transform .15s,box-shadow .15s}.spin:not(:disabled):hover{background:#327457}.spin:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 #163e2e}.spin svg{width:22px;height:22px}.menu-card{padding:26px}.menu-title{display:flex;justify-content:space-between;align-items:center;gap:10px}.menu-card p{font-size:14px;color:var(--muted);line-height:1.55;margin:9px 0 20px}.add-form{display:flex;gap:8px;margin:0 0 8px}.add-form input{padding:13px 12px;color:var(--ink);min-width:0;flex:1;border:1px solid #d9e0d7;background:#f8faf6;border-radius:11px;font-size:16px}.add{border:0;background:#245d46;border-radius:11px;padding:0 16px;color:white;font-weight:700;white-space:nowrap;display:flex;gap:4px;align-items:center}.add svg{width:17px;height:17px}.message{font-size:13px;color:#a64634;min-height:22px;text-align:left}.menu-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;max-height:450px;overflow:auto;scrollbar-width:thin}.menu-item{display:flex;align-items:center;gap:11px;min-height:49px;border-bottom:1px solid #edf0ea;padding:5px 1px}.swatch{width:14px;height:14px;border-radius:5px;flex:none;box-shadow:inset 0 0 0 1px #0000000b}.menu-name{flex:1;font-size:16px;font-weight:600;overflow-wrap:anywhere;min-width:0}.remove{background:transparent;border:0;border-radius:8px;color:#819087;display:grid;place-items:center;width:36px;height:36px}.remove:hover{background:#f7e8e3;color:#a64634}.remove svg{width:18px;height:18px}.menu-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:18px}.reset{background:white;border:1px solid #dce3d9;border-radius:10px;padding:10px 12px;color:#526452;font-size:14px;font-weight:600;white-space:nowrap}.reset:not(:disabled):hover{background:#eff5ed}.save-note{font-size:12px;color:#718073}.empty{padding:30px 5px;color:var(--muted);text-align:center}.quick{border-top:1px solid var(--border);margin-top:22px;padding-top:19px}.quick h3{font-size:14px;margin:0 0 10px}.suggestions{display:flex;gap:7px;flex-wrap:wrap}.suggestions button{border:1px solid #dbe4d9;background:#f5f8f2;color:#46634a;border-radius:99px;padding:8px 11px;font-size:14px;font-weight:600}.suggestions button:not(:disabled):hover{background:#e3ede0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.foot{text-align:center;font-size:13px;color:var(--muted);margin-top:24px}@media(max-width:760px){header{height:64px}.head{padding:0 18px}.brand{font-size:18px}.brandmark{width:36px;height:36px}.head .small{display:none}main{padding:28px 14px 35px}.intro{padding:0 5px;margin-bottom:20px}.intro h1{font-size:36px}.intro p{font-size:15px}.layout{grid-template-columns:1fr;gap:16px}.wheel-card{padding:20px 18px 22px}.wheel-wrap{width:min(100%,420px);margin-top:27px}.menu-card{padding:20px}.menu-list{max-height:360px}.result{min-height:63px;margin:5px 0 14px}.card{border-radius:20px}}@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+.filters{padding:20px 23px;margin-bottom:22px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}.filters-head{flex:1;min-width:122px}.filters-head h2{margin:0 0 5px;font-size:19px;letter-spacing:-.055em}.filters-head p{margin:0;font-size:13px;color:var(--muted)}.filter-fields{display:grid;grid-template-columns:repeat(3,minmax(130px,1fr));gap:13px;flex:3}.filter-field{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}.filter-field select,.custom-fields select{appearance:none;width:100%;background:#f8faf6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%23526452' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid #d9e0d7;border-radius:10px;padding:11px 30px 11px 11px;font:inherit;color:var(--ink)}.filter-clear{font-size:13px;color:#526452;background:transparent;border:0;padding:10px 0;text-decoration:underline;text-underline-offset:3px}.filter-info{flex-basis:100%;color:var(--muted);font-size:13px;line-height:1.5;margin-top:-7px}.result-reason{font-size:14px;line-height:1.5;color:#606f63;max-width:95%;margin:0 auto}.menu-item.excluded{opacity:.58}.excluded-note{font-size:12px;color:#6b766c;white-space:nowrap}.add-form{flex-wrap:wrap}.custom-options{flex-basis:100%;font-size:13px;color:var(--green);margin-top:2px}.custom-options summary{cursor:pointer;padding:7px 2px;font-weight:600}.custom-fields{display:grid;grid-template-columns:1fr;gap:8px;padding:8px 0}.custom-fields label{display:grid;grid-template-columns:60px 1fr;gap:8px;align-items:center}.custom-fields select{font-size:14px}.custom-fields .small{font-size:12px;line-height:1.5}.wheel-wrap{width:min(100%,405px)}.intro{margin-bottom:20px}main{padding-top:30px}.wheel-card{padding-top:20px}.result{min-height:80px}@media(max-width:760px){.filters{padding:16px;gap:10px;margin-bottom:16px}.filters-head{flex-basis:100%;display:flex;align-items:baseline;gap:10px}.filters-head p{font-size:12px}.filter-fields{grid-template-columns:repeat(3,minmax(0,1fr));flex-basis:100%;gap:7px}.filter-field{font-size:13px}.filter-field select{font-size:13px;padding:10px 23px 10px 8px;background-position:right 5px center}.filter-info{margin-top:0}.filter-clear{padding:3px 0}.wheel-wrap{width:min(100%,405px)}}
+
+/* Mobile-first interaction and celebration refinements */
+[hidden]{display:none!important}
+body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
+button,select,summary,input{touch-action:manipulation}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #98bb9e;outline-offset:3px}
+.spin-dock{width:100%}.menu-toggle{display:none}.menu-heading{display:flex;align-items:center;gap:8px}.menu-toggle svg{width:18px;height:18px;transition:transform .2s}.menu-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.celebration{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;border:0;padding:0;margin:0;background:transparent;overflow:hidden;color:white}
+.celebration[open]{display:grid;place-items:center;padding:22px;padding-top:max(22px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}
+.celebration::backdrop{background:rgba(17,35,28,.93);backdrop-filter:blur(6px)}
+.fireworks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.winner-card{position:relative;isolation:isolate;z-index:1;width:min(100%,420px);max-height:100%;overflow:auto;text-align:center;background:#fffdf6;color:#223d2c;border:2px solid #f9d77c;border-radius:28px;padding:34px 24px 21px;box-shadow:0 12px 70px #0007,0 0 0 7px #ffffff13,0 0 45px #f9d57744;animation:reveal .65s cubic-bezier(.2,.9,.25,1.2) both}
+.winner-card::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 50% 0%,#fff1ae 0%,transparent 58%);pointer-events:none}
+.winner-emblem{width:78px;height:78px;border-radius:50%;margin:0 auto 16px;background:linear-gradient(145deg,#fff1a7,#f5bc44);color:#80531c;display:grid;place-items:center;box-shadow:0 0 0 6px #f4d06e43,0 6px 18px #c28a2933;animation:medal .7s .12s both}
+.winner-emblem svg{width:47px;height:47px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.winner-kicker{font-size:17px;font-weight:800;margin:0;color:#815b24;letter-spacing:-.035em}
+.winner-name{font-size:clamp(34px,10vw,48px);line-height:1.16;margin:11px 0 15px;font-weight:900;letter-spacing:-.07em;overflow-wrap:anywhere;color:#245d46}
+.winner-reason{font-size:15px;line-height:1.6;color:#536a54;background:#edf3e5;border-radius:13px;margin:0 0 23px;padding:13px;overflow-wrap:anywhere}
+.winner-actions{display:grid;gap:8px}.winner-again,.winner-close{border-radius:14px;min-height:52px;font-weight:800;font-size:16px}
+.winner-again{background:#245d46;border:0;color:#fff;box-shadow:0 4px 0 #153f2d}.winner-close{background:transparent;border:1px solid #dce4d5;color:#40634f}
+@keyframes reveal{0%{opacity:0;transform:translateY(28px) scale(.77)}65%{opacity:1;transform:translateY(-3px) scale(1.035)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes medal{0%{opacity:0;transform:scale(.3) rotate(-24deg)}70%{opacity:1;transform:scale(1.16) rotate(8deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@media(max-width:760px){
+header{height:calc(53px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:#fbfcf9}.head{padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}.brand{gap:8px;font-size:17px}.brandmark{width:33px;height:33px;border-radius:11px}.brandmark svg{width:20px}
+main{padding:14px max(12px,env(safe-area-inset-right)) calc(104px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.intro{margin:0 2px 13px;padding:0}.intro h1{font-size:29px;line-height:1.25;margin:0;letter-spacing:-.07em}.intro p{display:none}
+.filters{padding:13px 13px 11px;margin-bottom:12px;gap:8px;border-radius:16px}.filters-head{align-items:center;flex-basis:auto;flex:1;min-width:0}.filters-head h2{font-size:16px;margin:0}.filters-head p{display:none}.filter-clear{order:1;min-height:30px;white-space:nowrap;font-size:13px}.filter-fields{order:2;flex:1 1 100%;gap:6px}.filter-field{font-size:13px;gap:4px}.filter-field select{min-height:46px;font-size:16px;padding:8px 20px 8px 7px;letter-spacing:-.05em;background-position:right 4px center;background-size:12px}
+.filter-info{order:3;font-size:12px;line-height:1.45;white-space:normal;margin:0}
+.layout{gap:12px}.wheel-card{padding:14px 12px 12px;border-radius:18px;scroll-margin-top:12px}.wheel-status h2{font-size:17px}.pill{font-size:12px;padding:5px 9px}.wheel-wrap{width:min(100%,340px,43svh);margin:18px auto 10px}.pointer{top:-9px;border-left-width:15px;border-right-width:15px;border-top-width:27px}.wheel-center{border-width:3px}
+.result{margin:5px 0 0;min-height:57px;gap:3px}.result-caption{font-size:13px}.result strong{font-size:23px}.result-reason{font-size:14px;margin-top:4px}
+.spin-dock{position:fixed;bottom:0;left:0;right:0;padding:10px max(14px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(248,250,245,.97);border-top:1px solid #d8e2d5;z-index:10;box-shadow:0 -4px 20px #26332612;backdrop-filter:blur(8px)}.spin{min-height:56px;font-size:18px;border-radius:14px}.spin:disabled{opacity:.78}.spin svg{width:23px;height:23px}
+body.keyboard-open .spin-dock{position:static;background:transparent;padding:13px 0 0;box-shadow:none;border:0;backdrop-filter:none}
+.menu-card{padding:14px;border-radius:18px}.menu-title h2{font-size:17px}.menu-title{min-height:44px}.menu-toggle{display:flex;gap:4px;align-items:center;border:0;background:#edf3e9;color:#245d46;border-radius:10px;padding:10px 11px;min-height:44px;font-size:14px;font-weight:700}.menu-card:not(.expanded) .menu-content{display:none}.menu-card p{margin:10px 0 14px;font-size:14px}.add-form input{min-height:48px;font-size:16px}.add{min-height:48px}.custom-options summary{min-height:44px;display:flex;align-items:center}.custom-options summary::before{content:'+';display:inline-block;margin-right:8px;font-weight:800}.custom-options[open] summary::before{content:'−'}.custom-fields select{font-size:16px;min-height:44px}.menu-list{max-height:none;overflow:visible}.menu-item{min-height:53px}.remove{width:44px;height:44px}.reset{min-height:44px}.suggestions button{min-height:44px}.save-note{font-size:12px}
+.winner-card{border-radius:25px;padding:28px 18px 18px}.winner-name{font-size:clamp(34px,11vw,48px)}.winner-emblem{width:70px;height:70px}.winner-actions button{min-height:54px;font-size:16px}
+}
+@media(max-width:760px) and (max-height:650px){.intro h1{font-size:27px}.wheel-wrap{width:min(100%,300px,40svh)}.wheel-card{padding-top:11px}.result{min-height:49px}.filters{padding-top:10px;padding-bottom:9px}}
+@media(prefers-reduced-motion:reduce){.winner-card,.winner-emblem{animation:none}.menu-toggle svg{transition:none}}
+
+.header-edit{display:none}
+.fireworks{z-index:2}
+@media(max-width:760px){
+.header-edit{display:flex;align-items:center;gap:6px;border:0;background:#e9f1e7;color:#245d46;border-radius:10px;padding:8px 11px;min-height:40px;font-size:14px;font-weight:700}
+.header-edit svg{height:17px;width:17px}
+body.keyboard-open .spin-dock{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><span class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 9h4M18 3v18"/></svg></span>오늘 뭐 먹지?</div><span class="small">점심 메뉴 룰렛</span><button class="header-edit" id="headerEdit" type="button" aria-label="메뉴 목록 바로 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10M18 15v6M15 18h6"/></svg>메뉴 편집</button></div></header>
+<main><section class="intro"><h1>오늘 점심, 뭐 먹지?</h1><p>먹고 싶은 메뉴를 모아 룰렛을 돌려보세요. 결정은 룰렛에게!</p></section>
+<section class="card filters" aria-labelledby="filters-title"><div class="filters-head"><h2 id="filters-title">오늘의 조건</h2><p>원하는 조건만 골라보세요.</p></div><div class="filter-fields"><label class="filter-field">기분<select id="mood"><option value="">상관없음</option><option value="피곤함">피곤함</option><option value="신남">신남</option><option value="우울함">우울함</option></select></label><label class="filter-field">예산 · 1인<select id="budget"><option value="">상관없음</option><option value="low">1만원 이하</option><option value="mid">1~2만원</option></select></label><label class="filter-field">인원<select id="people"><option value="">상관없음</option><option value="solo">혼밥</option><option value="small">2~4명</option><option value="group">단체</option></select></label></div><button id="clearFilters" class="filter-clear">초기화</button><div class="filter-info" id="filterInfo">예산은 1인 기준 예상 범위이며, 실제 가격은 식당마다 달라요.</div></section><div class="layout">
+<section class="card wheel-card" aria-labelledby="wheel-title"><div class="wheel-status"><h2 id="wheel-title">메뉴 룰렛</h2><span class="pill" id="count">10개 메뉴</span></div>
+<div class="wheel-wrap"><canvas id="wheel" class="wheel-canvas" role="img" aria-label="점심 메뉴 룰렛"></canvas><div class="pointer" aria-hidden="true"></div><div class="wheel-center" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M5 12a7 7 0 0 1 14 0M12 4v1M3 16h18"/></svg></div></div>
+<div class="result" id="result" role="status" aria-live="polite"><span class="result-caption" id="resultCaption">아직 결정하지 않았어요</span><strong id="resultText">오늘의 메뉴는?</strong><span class="result-reason" id="reason" hidden></span></div>
+<div class="spin-dock"><button id="spin" class="spin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 1-3-6M20 3v8h-8"/></svg><span id="spinText">룰렛 돌리기</span></button></div>
+</section>
+<aside class="card menu-card" aria-labelledby="manage-title"><div class="menu-title"><div class="menu-heading"><h2 id="manage-title">메뉴 목록</h2><span class="pill" id="listCount">10개</span></div><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menuContent">메뉴 편집<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div><div id="menuContent" class="menu-content"><p>좋아하는 메뉴를 추가하고, 오늘 먹고 싶지 않은 메뉴는 삭제하세요.</p>
+<form class="add-form" id="addForm"><label class="sr-only" for="menuInput">음식 이름</label><input id="menuInput" placeholder="예: 제육볶음" maxlength="24" autocomplete="off" required><button class="add" type="submit" id="addButton"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>추가</button><details class="custom-options"><summary>추가할 메뉴의 추천 조건 설정</summary><div class="custom-fields"><label>기분<select id="customMood"><option value="">미분류</option><option value="피곤함">피곤함</option><option value="신남">신남</option><option value="우울함">우울함</option><option value="all">모든 기분</option></select></label><label>예산<select id="customBudget"><option value="">미분류</option><option value="low">1만원 이하</option><option value="mid">1~2만원</option><option value="both">두 범위 모두</option></select></label><label>인원<select id="customPeople"><option value="">미분류</option><option value="solo">혼밥</option><option value="small">2~4명</option><option value="group">단체</option><option value="all">모든 인원</option></select></label><span class="small">미분류 항목은 해당 조건을 지정하지 않을 때만 추천돼요.</span></div></details></form><div class="message" id="message" role="status"></div>
+<ul class="menu-list" id="menuList"></ul>
+<div class="menu-footer"><span class="save-note" id="saveNote">이 기기에 자동 저장</span><button class="reset" id="reset">기본 메뉴로 복원</button></div>
+<div class="quick"><h3>이런 메뉴는 어때요?</h3><div class="suggestions" id="suggestions"></div></div>
+</div></aside>
+</div>
+</main>
+<dialog class="celebration" id="celebration" aria-labelledby="winnerName" aria-describedby="winnerReason">
+<canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
+<section class="winner-card">
+<div class="winner-emblem" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M12 6h16v10a8 8 0 0 1-16 0zM12 9H5v4a7 7 0 0 0 7 7M28 9h7v4a7 7 0 0 1-7 7M20 24v7M14 34h12M17 31h6M20 10l1.1 3.1 3.3.1-2.6 2 1 3.1-2.8-1.9-2.8 1.9 1-3.1-2.6-2 3.3-.1z"/></svg></div>
+<p class="winner-kicker">오늘의 점심 메뉴 당첨!</p>
+<h2 id="winnerName" class="winner-name"></h2>
+<p class="winner-reason" id="winnerReason"></p>
+<div class="winner-actions"><button id="winnerAgain" class="winner-again" type="button">한 번 더 돌리기</button><button id="winnerClose" class="winner-close" type="button" autofocus>결과 닫기</button></div>
+</section></dialog>
+<script>
+(() => {
+'use strict';
+const defaults=['김치찌개','비빔밥','돈가스','칼국수','제육볶음','쌀국수','국밥','초밥','파스타','짜장면'];
+const suggestions=['냉면','순두부찌개','햄버거','샐러드','떡볶이','마라탕','볶음밥','삼계탕','라멘','카레','덮밥'];
+const colors=['#F2B5A7','#F9D477','#AAD1B1','#A9CBE8','#CEBDE6','#F3C192','#91C9BC','#F5E3A3','#C4D6A0','#E9B6CF','#C8C8EF','#F4A68E'];
+const $=id=>document.getElementById(id);
+const canvas=$('wheel'),ctx=canvas.getContext('2d'),input=$('menuInput');
+const TAU=Math.PI*2,START=-Math.PI/2, STORAGE='lunch-wheel-menu-v1', MAX=24;
+const mod=(x,m)=>((x%m)+m)%m;
+let menus=defaults.slice(), rotation=0, spinning=false, winner=-1, canSave=true, customMeta={};
+const meta={
+'김치찌개':[['피곤함','우울함'],['low','mid'],['solo','small','group'],'따뜻하고 익숙한 국물'],
+'비빔밥':[['피곤함','우울함'],['low','mid'],['solo','small','group'],'여러 재료를 한 그릇에 담은 식사'],
+'돈가스':[['신남','우울함'],['low','mid'],['solo','small'],'바삭하고 든든한 메뉴'],
+'칼국수':[['피곤함','우울함'],['low','mid'],['solo','small','group'],'따뜻하고 편안한 국수'],
+'제육볶음':[['피곤함','신남'],['low','mid'],['solo','small','group'],'든든하고 매콤한 한 끼'],
+'쌀국수':[['피곤함','우울함'],['low','mid'],['solo','small'],'깔끔하고 따뜻한 국물'],
+'국밥':[['피곤함','우울함'],['low','mid'],['solo','small','group'],'따뜻하고 든든한 한 그릇'],
+'초밥':[['신남'],['mid'],['solo','small'],'여러 종류를 즐기는 기분 전환 메뉴'],
+'파스타':[['신남','우울함'],['mid'],['solo','small'],'분위기를 바꿔보는 메뉴'],
+'짜장면':[['신남','우울함'],['low'],['solo','small','group'],'익숙하고 부담 없는 맛'],
+'냉면':[['피곤함','신남'],['low','mid'],['solo','small'],'시원하게 즐기는 한 그릇'],
+'순두부찌개':[['피곤함','우울함'],['low','mid'],['solo','small','group'],'부드럽고 따뜻한 국물'],
+'햄버거':[['신남','우울함'],['low','mid'],['solo','small','group'],'간편하고 든든한 메뉴'],
+'샐러드':[['피곤함','신남'],['low','mid'],['solo','small'],'가볍고 산뜻한 메뉴'],
+'떡볶이':[['신남','우울함'],['low','mid'],['solo','small'],'매콤달콤하게 즐기는 메뉴'],
+'마라탕':[['신남','우울함'],['mid'],['solo','small'],'취향대로 재료를 고르는 메뉴'],
+'볶음밥':[['피곤함','우울함'],['low','mid'],['solo','small','group'],'간편하고 익숙한 한 그릇'],
+'삼계탕':[['피곤함','우울함'],['mid'],['solo','small','group'],'따뜻하고 든든한 국물'],
+'라멘':[['피곤함','우울함'],['low','mid'],['solo','small'],'따뜻한 국물과 면'],
+'카레':[['피곤함','신남'],['low','mid'],['solo','small'],'향긋하고 든든한 식사'],
+'덮밥':[['피곤함','신남'],['low','mid'],['solo','small'],'편하게 즐기는 한 그릇']};
+try{const x=JSON.parse(localStorage.getItem(STORAGE+'-meta'));if(x&&typeof x==='object')customMeta=x}catch(e){}
+let active=menus.slice();
+function tags(name){return Object.hasOwn(customMeta,name)?customMeta[name]:Object.hasOwn(meta,name)?meta[name]:[[],[],[],'직접 추가한 메뉴']}
+function conditions(){return [$('mood').value,$('budget').value,$('people').value]}
+function filtered(){const filters=conditions();return menus.filter(name=>filters.every((value,i)=>!value||tags(name)[i].includes(value)))}
+function matchingReason(name){const [m,b,p]=conditions(), data=tags(name),parts=[];if(m)parts.push(({피곤함:'피곤할 때',신남:'신나는 날',우울함:'기분 전환이 필요할 때'})[m]+' 즐기기 좋은 '+data[3]);else parts.push(data[3]);if(b)parts.push('1인 '+(b==='low'?'1만원 이하':'1~2만원')+' 예상');if(p)parts.push(({solo:'혼밥',small:'2~4명 식사',group:'단체 식사'})[p]+'에 적합');return parts.join(' · ')}
+
+try{const saved=JSON.parse(localStorage.getItem(STORAGE));if(Array.isArray(saved)&&saved.every(v=>typeof v==='string'&&v.trim()&&v.length<=24))menus=[...new Set(saved)].slice(0,MAX)}catch(e){}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(menus));localStorage.setItem(STORAGE+'-meta',JSON.stringify(customMeta));canSave=true}catch(e){canSave=false}$('saveNote').textContent=canSave?'이 기기에 자동 저장':'브라우저 저장 불가'}
+function color(i){return colors[i%colors.length]}
+function draw(){
+const rect=canvas.getBoundingClientRect();if(!rect.width)return;const dpr=Math.min(devicePixelRatio||1,3),size=Math.round(rect.width*dpr);if(canvas.width!==size||canvas.height!==size){canvas.width=size;canvas.height=size}
+ctx.setTransform(size/600,0,0,size/600,0,0);ctx.clearRect(0,0,600,600);
+ctx.save();ctx.translate(300,300);
+ctx.beginPath();ctx.arc(0,0,299,0,TAU);ctx.fillStyle='#274b39';ctx.fill();
+ctx.beginPath();ctx.arc(0,0,288,0,TAU);ctx.fillStyle='#fff';ctx.fill();
+if(!active.length){ctx.beginPath();ctx.arc(0,0,282,0,TAU);ctx.fillStyle='#e4ebe1';ctx.fill();ctx.fillStyle='#657668';ctx.font='600 24px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(menus.length?'조건에 맞는 메뉴가 없어요':'메뉴를 추가해 주세요',0,-98);ctx.restore();return}
+ctx.rotate(rotation);
+const n=active.length,slice=TAU/n,r=282,labelR=n===1?150:r*.64;
+for(let i=0;i<n;i++){
+const a=START+i*slice,b=a+slice,mid=a+slice/2;
+ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r,a,b);ctx.closePath();ctx.fillStyle=color(menus.indexOf(active[i]));ctx.fill();
+if(n>1){ctx.lineWidth=2.5;ctx.strokeStyle='#ffffffd9';ctx.stroke()}
+if(winner===i&&!spinning){ctx.save();ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r-2,a,b);ctx.closePath();ctx.strokeStyle='#245d46';ctx.lineWidth=6;ctx.stroke();ctx.restore()}
+ctx.save();ctx.translate(Math.cos(mid)*labelR,Math.sin(mid)*labelR);
+// Print each name in its sector so the lettering rotates with the wheel.
+let textAngle=n===1?-rotation:n<=12?mid+Math.PI/2:mid;
+if(n>12&&Math.cos(mid)<0)textAngle+=Math.PI;
+ctx.rotate(textAngle);
+const maxWidth=n===1?270:n<=12?Math.min(178,2*labelR*Math.sin(slice/2)*.90):Math.min(164,r*.59),maxFont=n<=8?32:n<=12?27:n<=16?23:19;
+let font=maxFont;ctx.font='800 '+font+'px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+while(font>10&&ctx.measureText(active[i]).width>maxWidth){font--;ctx.font='800 '+font+'px "Apple SD Gothic Neo","Malgun Gothic",sans-serif'}
+ctx.fillStyle='#24342b';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(active[i],0,0,maxWidth);ctx.restore()
+}
+ctx.restore();
+}
+function message(text){$('message').textContent=text}
+function neutral(){winner=-1;$('reason').hidden=true;$('result').classList.remove('won');$('resultCaption').textContent=active.length===0?'조건을 변경하거나 메뉴를 추가해 주세요':active.length===1?'조건에 맞는 메뉴가 1개 있어요':'아직 결정하지 않았어요';$('resultText').textContent='오늘의 메뉴는?';$('spinText').textContent='룰렛 돌리기'}
+function render(){
+active=filtered();$('count').textContent=active.length+'개 메뉴';$('filterInfo').textContent=active.length+'개 추천 대상 / '+menus.length+'개 전체 메뉴 · 예산은 1인 기준 예상 범위이며 실제 가격은 식당마다 달라요.';$('listCount').textContent=menus.length+'개';canvas.setAttribute('aria-label','점심 메뉴 룰렛: '+active.join(', '));
+const list=$('menuList');list.replaceChildren();
+if(!menus.length){let li=document.createElement('li');li.className='empty';li.textContent='아직 등록된 메뉴가 없어요.';list.append(li)}
+menus.forEach((name,i)=>{let li=document.createElement('li');li.className='menu-item'+(active.includes(name)?'':' excluded');let dot=document.createElement('span');dot.className='swatch';dot.style.background=color(i);let label=document.createElement('span');label.className='menu-name';label.textContent=name;let b=document.createElement('button');b.className='remove';b.type='button';b.setAttribute('aria-label',name+' 삭제');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';b.disabled=spinning;b.addEventListener('click',()=>{if(spinning)return;menus.splice(i,1);onEdit()});li.append(dot,label);if(!active.includes(name)){let note=document.createElement('span');note.className='excluded-note';note.textContent='조건 제외';li.append(note)}li.append(b);list.append(li)});
+let qs=$('suggestions');qs.replaceChildren();suggestions.filter(x=>!menus.includes(x)).slice(0,7).forEach(name=>{let b=document.createElement('button');b.type='button';b.textContent='+ '+name;b.disabled=spinning||menus.length>=MAX;b.addEventListener('click',()=>add(name));qs.append(b)});
+$('spin').disabled=spinning||active.length===0;['mood','budget','people','clearFilters','customMood','customBudget','customPeople'].forEach(id=>$(id).disabled=spinning);input.disabled=spinning||menus.length>=MAX;$('addButton').disabled=spinning||menus.length>=MAX;$('reset').disabled=spinning;draw()
+}
+function onEdit(){rotation=0;active=filtered();neutral();save();message('');render()}
+function add(name,chosen=false){if(spinning)return;let v=name.trim();if(!v){message('음식 이름을 입력해 주세요.');return}if(v.length>24){message('음식 이름은 24자까지 입력할 수 있어요.');return}if(menus.includes(v)){message('이미 목록에 있는 메뉴예요.');return}if(menus.length>=MAX){message('룰렛에는 최대 '+MAX+'개 메뉴를 담을 수 있어요.');return}if(chosen){const m=$('customMood').value,b=$('customBudget').value,p=$('customPeople').value;if(m||b||p||!Object.hasOwn(meta,v)){customMeta[v]=[m==='all'?['피곤함','신남','우울함']:m?[m]:[],b==='both'?['low','mid']:b?[b]:[],p==='all'?['solo','small','group']:p?[p]:[],'직접 설정한 추천 조건']}}
+menus.push(v);input.value='';onEdit()}
+$('addForm').addEventListener('submit',e=>{e.preventDefault();add(input.value,true);if(!input.disabled)input.focus()});
+$('reset').addEventListener('click',()=>{if(spinning)return;menus=defaults.slice();customMeta={};onEdit()});
+function spin(){
+if(spinning||active.length===0)return;
+if(matchMedia('(max-width: 760px)').matches){input.blur();document.querySelector('.wheel-card').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})}
+spinning=true;winner=-1;$('reason').hidden=true;message('');$('result').classList.remove('won');$('resultCaption').textContent='맛있는 메뉴를 고르는 중';$('resultText').textContent='두근두근…';$('spinText').textContent='돌아가는 중…';render();
+const n=active.length,index=Math.floor(Math.random()*n),slice=TAU/n;
+const target=mod(-(index+.5)*slice,TAU),start=rotation,delta=TAU*(5+Math.floor(Math.random()*3))+mod(target-mod(start,TAU),TAU);
+const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?450:5700;
+let time0=null;
+function frame(now){if(time0===null)time0=now;const t=Math.min(1,(now-time0)/duration);const eased=1-Math.pow(1-t,4);rotation=start+delta*eased;draw();if(t<1){requestAnimationFrame(frame)}else{
+rotation=target;winner=index;spinning=false;$('result').classList.add('won');$('resultCaption').textContent='오늘의 점심 메뉴 당첨!';$('resultText').textContent=active[index];$('reason').textContent=matchingReason(active[index]);$('reason').hidden=false;$('spinText').textContent='다시 돌리기';render();showWinner(active[index]);
+}}
+requestAnimationFrame(frame)
+}
+const modal=$('celebration'),fx=$('fireworks'),fxctx=fx.getContext('2d');
+let fxFrame=0,fxParticles=[],fxBursts=[],fxStart=0;
+function stopFireworks(){cancelAnimationFrame(fxFrame);fxParticles=[];fxBursts=[];fxctx.clearRect(0,0,fx.width,fx.height)}
+function fireworkShow(){
+stopFireworks();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const bounds=fx.getBoundingClientRect(),w=bounds.width,h=bounds.height,dpr=Math.min(devicePixelRatio||1,2);
+fx.width=Math.round(w*dpr);fx.height=Math.round(h*dpr);fxctx.setTransform(dpr,0,0,dpr,0,0);
+const palette=['#ffde63','#ff6d91','#ffa348','#64e7c6','#9ac7ff','#ecb1ff','#fff7d0','#f5fcff'];
+const burstPlan=[
+[0,.17,.25,90],[0,.83,.25,90],[.22,.5,.12,76],[.42,.09,.56,70],[.62,.91,.51,70],
+[.90,.21,.13,64],[1.08,.79,.15,64],[1.30,.11,.79,55],[1.48,.89,.79,55],[1.78,.50,.08,75]
+];
+let next=0,last=0;
+function burst(x,y,count){
+fxBursts.push({x,y,age:0,color:palette[Math.floor(Math.random()*palette.length)]});
+for(let i=0;i<count;i++){
+const a=i/count*TAU+Math.random()*.11,speed=55+Math.random()*Math.min(w,h)*.58,pal=palette[Math.floor(Math.random()*palette.length)],r=2+Math.random()*4.4;
+fxParticles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:.74+Math.random()*1.35,max:1.7,r,color:pal,angle:Math.random()*TAU,spin:(Math.random()-.5)*10,shape:Math.random()<.42?'confetti':'spark'})
+}}
+function tick(now){if(!modal.open)return;if(!fxStart){fxStart=now;last=now}const elapsed=(now-fxStart)/1000,dt=Math.min((now-last)/1000,.04);last=now;
+fxctx.clearRect(0,0,w,h);while(next<burstPlan.length&&elapsed>=burstPlan[next][0]){const [_,x,y,n]=burstPlan[next++];burst(x*w,y*h,n)}
+fxBursts=fxBursts.filter(b=>b.age<.7);
+for(const b of fxBursts){b.age+=dt;const k=b.age/.7,rad=6+k*Math.min(w,h)*.24;fxctx.globalAlpha=Math.max(0,(1-k)*.75);fxctx.strokeStyle=b.color;fxctx.lineWidth=2.2*(1-k)+.5;fxctx.beginPath();fxctx.arc(b.x,b.y,rad,0,TAU);fxctx.stroke();if(k<.32){fxctx.fillStyle='#fff7cf';fxctx.globalAlpha=(1-k/.32)*.75;fxctx.beginPath();fxctx.arc(b.x,b.y,8*(1-k/.32),0,TAU);fxctx.fill()}}
+fxParticles=fxParticles.filter(p=>p.life>0&&p.y<h+60);
+for(const p of fxParticles){const ox=p.x,oy=p.y;p.life-=dt;p.vx*=Math.exp(-1.25*dt);p.vy*=Math.exp(-1.1*dt);p.vy+=92*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.angle+=p.spin*dt;
+fxctx.globalAlpha=Math.max(0,Math.min(1,p.life/.35));fxctx.fillStyle=p.color;fxctx.strokeStyle=p.color;
+if(p.shape==='confetti'){fxctx.save();fxctx.translate(p.x,p.y);fxctx.rotate(p.angle);fxctx.fillRect(-p.r,-p.r*.4,p.r*2,p.r*.8);fxctx.restore()}else{fxctx.lineWidth=p.r*.65;fxctx.lineCap='round';fxctx.beginPath();fxctx.moveTo(p.x,p.y);fxctx.lineTo(ox-p.vx*.025,oy-p.vy*.025);fxctx.stroke();fxctx.beginPath();fxctx.arc(p.x,p.y,p.r*.6,0,TAU);fxctx.fill()}}
+fxctx.globalAlpha=1;if(elapsed<4.1||fxParticles.length)fxFrame=requestAnimationFrame(tick);else stopFireworks()
+}
+fxStart=0;fxFrame=requestAnimationFrame(tick);
+}
+function showWinner(name){$('winnerName').textContent=name;$('winnerReason').textContent=matchingReason(name);modal.showModal();document.body.style.overflow='hidden';fireworkShow()}
+modal.addEventListener('close',()=>{stopFireworks();document.body.style.removeProperty('overflow');$('spin').focus({preventScroll:true})});
+$('winnerClose').addEventListener('click',()=>modal.close());
+$('winnerAgain').addEventListener('click',()=>{modal.close();document.body.style.removeProperty('overflow');spin()});
+$('menuToggle').addEventListener('click',()=>{const card=document.querySelector('.menu-card'),expanded=card.classList.toggle('expanded');$('menuToggle').setAttribute('aria-expanded',String(expanded));$('menuToggle').firstChild.textContent=expanded?'편집 닫기':'메뉴 편집'});
+$('headerEdit').addEventListener('click',()=>{const card=document.querySelector('.menu-card');if(!card.classList.contains('expanded'))$('menuToggle').click();card.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})});
+input.addEventListener('focus',()=>document.body.classList.add('keyboard-open'));input.addEventListener('blur',()=>document.body.classList.remove('keyboard-open'));
+$('spin').addEventListener('click',spin);
+function onFilter(){if(spinning)return;rotation=0;active=filtered();neutral();render()}
+['mood','budget','people'].forEach(id=>$(id).addEventListener('change',onFilter));
+$('clearFilters').addEventListener('click',()=>{['mood','budget','people'].forEach(id=>$(id).value='');onFilter()});
+new ResizeObserver(draw).observe(canvas);active=filtered();neutral();render();save();
+})();
+</script>
+</body>
+</html>
